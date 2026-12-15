@@ -1,0 +1,36 @@
+async function inspect() {
+  let step=0; async function wait(fn){step++
+    for(let n=0;n<450;n++){const value=fn();if(value)return value;await new Promise(r=>setTimeout(r,30))}
+    throw Error('研究首頁操作步驟 '+step+'：'+document.querySelector('[role=dialog]')?.textContent?.slice(0,140))
+  }
+  const button=(s)=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===s)
+  const overview = await wait(()=>document.querySelector('.researchSummary'), '缺少研究摘要')
+  if(overview.querySelector('.researchResults,form')) throw Error('首頁展開了研究細節')
+  overview.querySelector('a').click()
+  ;(await wait(()=>button('啟動研究任務'))).click()
+  const form=await wait(()=>document.querySelector('[role="dialog"][data-state="open"] form'))
+  const market=form.querySelector('select')
+  function selectMarket(value){market.value=value;market.dispatchEvent(new Event('change',{bubbles:true}))}
+  selectMarket('美國')
+  const retail=await wait(()=>[...form.querySelectorAll('label')].find(l=>l.textContent.includes('Amazon US'))?.querySelector('input'))
+  if(!retail.checked || !form.textContent.includes('Kickstarter') || form.textContent.includes('Shopee MY'))throw Error('市場平台未切換')
+  retail.click()
+  selectMarket('日本')
+  await wait(()=>form.textContent.includes('Makuake'))
+  selectMarket('美國')
+  await wait(()=>form.textContent.includes('Amazon US'))
+  if([...form.querySelectorAll('label')].find(l=>l.textContent.includes('Amazon US')).querySelector('input').checked)throw Error('遺失平台勾選')
+  selectMarket('馬來西亞')
+  await wait(()=>form.textContent.includes('Shopee MY'))
+  button('確認並開始研究').click()
+  const row=await wait(()=>[...document.querySelectorAll('.researchResults button')].find(b=>b.textContent.includes('驗收用場地定位碟') && b.textContent.includes('觀察')))
+  row.click()
+  await wait(()=>document.querySelector('[role="dialog"][data-state="open"]')?.textContent.includes('待補時間窗'))
+  document.querySelector('[role="dialog"][data-state="open"] button[data-slot="sheet-close"]')?.click()
+  if(document.querySelector('[role="dialog"][data-state="open"]')) document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+  await wait(()=>!document.querySelector('[role="dialog"][data-state="open"]'))
+  button('複製條件').click()
+  const modal=await wait(()=>document.querySelector('[role="dialog"][data-state="open"]'))
+  if (![...modal.querySelectorAll('input')].some(i=>i.value==='運動小物')) throw Error('未保留研究範圍')
+}
+inspect().then(()=>document.body.dataset.qa='passed').catch(e=>{document.body.dataset.qa='failed';document.body.dataset.error=e.message})

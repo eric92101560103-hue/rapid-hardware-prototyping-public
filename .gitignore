@@ -1,0 +1,21 @@
+# Local credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Local workspaces, database sidecars and downloaded exports
+.local/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+radar-pilot*.json
+radar-workspace*.json
+*.log

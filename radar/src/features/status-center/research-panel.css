@@ -1,0 +1,28 @@
+.researchPanel{border:1px solid var(--border);border-radius:8px;padding:16px 20px;display:grid;gap:10px;background:var(--card)}
+.researchPanel header,.researchHeading,.researchControls,.researchControls form{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.researchPanel header{justify-content:space-between}.researchPanel h2{font-size:18px;font-weight:650}.researchPanel small,.researchPanel p,.referencePhoto small{font-size:12px;color:var(--muted-foreground)}.researchHeading span,.researchPlatforms span{border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12px}.researchLink,.referencePhoto a{color:var(--selection,var(--foreground));text-decoration:underline;text-underline-offset:3px;font-size:12px}.researchPlatforms,.researchResults>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}.researchPlatforms>div,.researchResults button{padding:8px 10px;border:1px solid var(--border);border-radius:5px;text-align:left}.researchPlatforms b{margin-right:8px;font-size:13px}.researchResults button,.referencePhoto{display:flex;align-items:center;gap:10px}.researchResults summary{font-size:14px;cursor:pointer;margin-bottom:8px}.researchResults>div{max-height:280px;overflow:auto}.researchResults strong,.researchResults small{display:block}.researchResults strong{font-size:14px}.researchForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.researchForm label,.researchForm legend,.researchControls label{display:grid;gap:4px;font-size:13px}.researchForm fieldset label{display:flex;gap:6px}.researchForm input:not([type=checkbox]),.researchForm select,.researchForm textarea,.researchControls input,.researchHeading select{background:var(--background);border:1px solid var(--border);padding:6px 8px;border-radius:4px;min-width:0}.researchForm>button,.researchForm>p{grid-column:1/-1}.referenceThumb{width:42px;height:42px;object-fit:contain;background:var(--muted);border-radius:4px;flex:none}.referencePhoto img{width:100px;height:76px;object-fit:contain;border:1px solid var(--border);border-radius:4px}.researchControls form{align-items:end}.researchResults button:hover{background:var(--muted)}.researchPanel :focus-visible{outline:2px solid var(--selection);outline-offset:2px}
+
+.researchDialog { max-height: 90dvh; overflow-y: auto; }
+.researchForm .researchWide { grid-column: 1 / -1; min-width: 0; }
+.sourceOptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 8px; margin-top: 6px; }
+.researchForm .sourceOptions label { align-items: flex-start; gap: 9px; padding: 9px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+.sourceOptions label:has(input:checked) { background: var(--muted); border-color: var(--muted-foreground); }
+.sourceOptions input { margin-top: 3px; }
+.sourceOptions strong, .sourceOptions small { display: block; }
+.sourceOptions small { color: var(--muted-foreground); }
+.researchQueue { border-block: 1px solid var(--border); padding-block: 8px; min-width: 0; }
+.queueToolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.queueToolbar h3 { font-size: 14px; font-weight: 600; }
+.queueToolbar b { font-variant-numeric: tabular-nums; margin-inline-start: 4px; }
+.queueToolbar label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; color: var(--muted-foreground); font-size: 12px; }
+.queueToolbar select { padding: 5px 8px; max-width: min(100%, 32ch); min-width: 0; border-radius: 4px; background: var(--background); border: 1px solid var(--border); color: var(--foreground); }
+.queueRow { display: grid; grid-template-columns: minmax(0, 1fr) 9em 12em; width: 100%; align-items: center; gap: 6px 12px; padding: 8px 10px; margin-top: 4px; border: 1px solid transparent; border-radius: 5px; text-align: left; font-size: 13px; cursor: pointer; }
+.queueRow strong, .queueRow small { display: block; overflow-wrap: anywhere; }
+.queueRow:hover, .queueRow[aria-pressed=true] { background: var(--muted); }
+.queueRow[aria-pressed=true] { border-color: var(--muted-foreground); }
+.researchPanel :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.researchTime { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 700px) {
+  .queueRow { grid-template-columns: 1fr auto; }
+  .queueRow > :first-child { grid-column: 1 / -1; }
+  .queueToolbar label { width: 100%; }
+}

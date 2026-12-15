@@ -1,0 +1,52 @@
+.gateWorkspace{border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--foreground);margin:0 0 20px;overflow:hidden;font-size:14px;--rail:var(--muted-foreground);--selection:#9cc6eb}
+.gateWorkspace>header,.gateDetailHead,.gateListHead,.gateActivity{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gateWorkspace>header{padding:20px 22px 14px}.gateWorkspace h2{font-size:21px;font-weight:650}.gateWorkspace p,.gateWorkspace small,.gateActivity span{color:var(--rail)}.gateWorkspace small{display:inline;font-size:12px}.gateWorkspace p{line-height:1.6}
+.gateTarget{display:flex;gap:10px;align-items:baseline;white-space:nowrap}.gateTarget strong{font-size:28px}.gateTarget small{font-size:18px}.gateTarget span{font-size:13px}
+.gateFlow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;align-items:center;padding:0 20px 16px;gap:4px}
+.gateFlow button{border:1px solid var(--border);background:var(--background);border-radius:6px;text-align:left;padding:9px 10px;display:grid;gap:4px;min-width:0}.gateFlow button>span{font-size:12px;color:var(--rail)}.gateFlow b{font-weight:550;color:var(--foreground)}.gateFlow strong{font-size:20px;font-variant-numeric:tabular-nums}.gateArrow{width:14px;color:var(--rail)}
+.gateWorkspace button{cursor:pointer}.gateWorkspace button:focus-visible,.gateWorkspace a:focus-visible{outline:2px solid var(--selection);outline-offset:-2px}.gateWorkspace button[aria-pressed=true]{background:#26313a;border-color:#61778b}.gateWorkspace button:hover{color:var(--selection)}
+.gateActivity{justify-content:flex-start;flex-wrap:wrap;background:var(--muted);padding:8px 20px;font-size:12px}.gateActivity button,.gateDetail a,.gateDetailHead button,.gateListHead button{color:var(--selection)}.gateActivity button,.gateDetail a{text-decoration:underline;text-underline-offset:3px}
+.gateReview {
+  --gate-pane-height: min(34rem, 65svh);
+  display: grid;
+  grid-template-columns: minmax(200px, .68fr) minmax(0, 1.32fr);
+}
+.gateList {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: var(--gate-pane-height);
+  border-right: 1px solid var(--border);
+}
+.gateListToolbar {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.gateListHead button { flex: none; }
+.gateListToolbar input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--background);
+}
+.gateListRows { min-height: 0; overflow: auto; }
+.gateListRows:focus-visible,
+.gateListToolbar input:focus-visible,
+.gateReview > .gateDetail:focus-visible {
+  outline: 2px solid var(--selection);
+  outline-offset: -2px;
+}
+.gateReview > .gateDetail {
+  max-height: var(--gate-pane-height);
+  overflow: auto;
+}
+.gateDetail{padding:14px 16px}.gateListHead button,.gateDetailHead button{font-size:12px}.gateProduct{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;text-align:left;gap:3px 8px;width:100%;padding:10px 16px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.gateProduct strong{font-size:14px}.gateProduct span{grid-column:1;font-size:12px;color:var(--rail);display:flex;align-items:center;gap:6px}.gateProduct>svg{grid-column:2;grid-row:1/3;width:15px}.gateProduct span svg{width:12px;height:12px}.gateLeads{padding:10px 16px;display:block!important}.gateDetail{display:grid;align-content:start;gap:9px;min-width:0;overflow-wrap:anywhere}.gateDetailHead{align-items:baseline}.gateDetail h3{font-weight:650;font-size:16px}.gateDetailHead button{flex:none}
+.gateTabs{display:flex;gap:4px;flex-wrap:wrap}.gateTabs button{font-size:12px;border-radius:4px;border:1px solid var(--border);padding:3px 6px}.gateNarrative{white-space:pre-line}.gateSources{display:grid;gap:4px;font-size:12px;list-style:none}.gateCosts{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}.gateCosts>div{background:var(--card);padding:6px 8px}.gateCosts dt{font-size:12px;color:var(--rail)}.gateCosts dd{font-variant-numeric:tabular-nums}.gateResolve{display:grid;gap:8px}.gateResolve label{display:grid;font-size:12px;gap:4px}.gateResolve input,.gateResolve textarea{padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--background)}.gateResolve>div{display:flex;gap:8px}.gateBlank{padding:16px}
+@media(max-width:780px){.gateFlow{display:flex;align-items:stretch;overflow:auto}.gateFlow button{min-width:95px;flex:1}.gateArrow{align-self:center;flex:none}.gateReview{grid-template-columns:1fr}.gateList{max-height:min(19rem,45svh);border-right:0;border-bottom:1px solid var(--border)}.gateReview>.gateDetail{max-height:none;overflow:visible}.gateWorkspace>header{align-items:flex-start}.gateTarget{display:grid;gap:0}.gateDetailHead{align-items:flex-start}}
+@media(prefers-reduced-motion:no-preference){.gateProduct,.gateFlow button{transition:background-color .15s ease-out}}

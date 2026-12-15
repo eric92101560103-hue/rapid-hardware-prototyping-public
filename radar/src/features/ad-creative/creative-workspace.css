@@ -1,0 +1,99 @@
+.creative-workspace {
+  display: grid;
+  gap: 1rem;
+}
+.creative-workspace > section,
+.creative-desk section,
+.creative-desk > div > details {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: var(--card);
+}
+.creative-workspace > section {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.creative-desk {
+  max-width: 52rem;
+  width: 100%;
+}
+.creative-compose textarea { min-height: 4rem; }
+.creative-compose > details {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.creative-desk summary { cursor: pointer; }
+.creative-desk > div {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.creative-desk h3,
+.creative-desk h4 {
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+}
+.creative-desk p,
+.creative-desk summary {
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+.creative-workspace > section label,
+.creative-desk label {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.45rem 0;
+  font-size: 0.85rem;
+}
+.creative-desk label:has([type='checkbox']) {
+  display: flex;
+  align-items: center;
+}
+.creative-workspace select,
+.creative-desk input:not([type='checkbox']),
+.creative-desk textarea {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.45rem;
+  background: var(--background);
+  max-width: 100%;
+}
+.creative-desk button {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  margin: 0.3rem 0.3rem 0.3rem 0;
+  cursor: pointer;
+}
+.creative-desk button:disabled {
+  opacity: 0.45;
+}
+.creative-desk .generate {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.creative-desk .delete-creative {
+  color: var(--destructive);
+}
+.creative-desk canvas,
+.creative-desk .product-reference {
+  max-width: 100%;
+  width: 18rem;
+  height: auto;
+  border-radius: 0.5rem;
+  display: block;
+}
+.creative-desk article {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.creative-desk canvas.three-view-preview {
+  width: 100%;
+}
+.creative-desk a {
+  text-decoration: underline;
+}
